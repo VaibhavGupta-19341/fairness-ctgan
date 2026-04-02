@@ -1,0 +1,2 @@
+Dataset,Rows (clean),Rows (original),Columns,Target,Class balance,Protected (primary),Protected (secondary),DI (sex),SPD (sex),DI (race),SPD (race)
+UCI Adult Income,"30,162","32,561",15,income (>50K / <=50K),24.9% positive,sex (Male / Female),race (White / Black / ...),0.3622,-0.2002,0.4927,-0.1338

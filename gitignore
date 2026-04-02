@@ -1,0 +1,43 @@
+# Large raw data files (download separately, see data/README.md)
+data/raw/global_synthetic_trafficking.csv
+data/raw/Dictionary_CTDC_global_synthetic_data_v2025.xlsx
+data/raw/Codebook_CTDC_global_synthetic_data_v2025.pdf
+data/raw/synthetic_data_explain.pdf
+
+# Saved model files (large, regenerable via scripts/)
+results/models/*.pkl
+
+# Synthetic data CSVs (large, regenerable via scripts/)
+data/synthetic/*.csv
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+.env
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Misc
+*.bak
+*.tmp

@@ -1,0 +1,140 @@
+<svg width="100%" viewBox="0 0 680 720" xmlns="http://www.w3.org/2000/svg">
+<style>
+  svg { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  .th { font-size: 14px; font-weight: 500; fill: #2C2C2A; }
+  .ts { font-size: 12px; font-weight: 400; fill: #5F5E5A; }
+  /* Color fills */
+  .f-gray rect { fill: #F1EFE8; stroke: #B4B2A9; }
+  .f-gray .th { fill: #2C2C2A; } .f-gray .ts { fill: #5F5E5A; }
+  .f-purple rect { fill: #EEEDFE; stroke: #AFA9EC; }
+  .f-purple .th { fill: #26215C; } .f-purple .ts { fill: #534AB7; }
+  .f-coral rect { fill: #FAECE7; stroke: #F0997B; }
+  .f-coral .th { fill: #4A1B0C; } .f-coral .ts { fill: #993C1D; }
+  .f-teal rect { fill: #E1F5EE; stroke: #5DCAA5; }
+  .f-teal .th { fill: #04342C; } .f-teal .ts { fill: #0F6E56; }
+  .f-red rect { fill: #FCEBEB; stroke: #F09595; }
+  .f-red .th { fill: #501313; } .f-red .ts { fill: #A32D2D; }
+  .f-green rect { fill: #EAF3DE; stroke: #97C459; }
+  .f-green .th { fill: #173404; } .f-green .ts { fill: #3B6D11; }
+  .arr { stroke: #888780; stroke-width: 1.5; }
+  .sep { stroke: #D3D1C7; stroke-width: 0.5; }
+</style>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+
+<!-- Title -->
+<text class="th" x="340" y="30" text-anchor="middle" style="font-size:16px;fill:#2C2C2A">Fairness-regularized synthetic tabular data generation</text>
+<text class="ts" x="340" y="50" text-anchor="middle">Vaibhav Gupta · Advisor: Dr. Zhiqiang Tao · RIT IDAI-780</text>
+
+<!-- Pipeline row -->
+<text class="th" x="40" y="82">Pipeline</text>
+
+<g class="f-gray"><rect x="40" y="94" width="100" height="44" rx="8" stroke-width="0.5"/>
+<text class="th" x="90" y="116" text-anchor="middle" dominant-baseline="central">Real data</text></g>
+<line x1="140" y1="116" x2="168" y2="116" class="arr" marker-end="url(#arrow)"/>
+<g class="f-purple"><rect x="170" y="94" width="100" height="44" rx="8" stroke-width="0.5"/>
+<text class="th" x="220" y="116" text-anchor="middle" dominant-baseline="central">CTGAN</text></g>
+<line x1="270" y1="116" x2="298" y2="116" class="arr" marker-end="url(#arrow)"/>
+<g class="f-coral"><rect x="300" y="94" width="140" height="44" rx="8" stroke-width="0.5"/>
+<text class="th" x="370" y="116" text-anchor="middle" dominant-baseline="central">Fairness method</text></g>
+<line x1="440" y1="116" x2="468" y2="116" class="arr" marker-end="url(#arrow)"/>
+<g class="f-teal"><rect x="470" y="94" width="120" height="44" rx="8" stroke-width="0.5"/>
+<text class="th" x="530" y="108" text-anchor="middle" dominant-baseline="central">XGBoost</text>
+<text class="ts" x="530" y="126" text-anchor="middle" dominant-baseline="central">DI, Acc, SPD</text></g>
+
+<line x1="40" y1="158" x2="640" y2="158" class="sep"/>
+
+<!-- Approach 1 -->
+<text class="th" x="40" y="182">Approach 1: Augmentation (ckpt 2)</text>
+<g class="f-gray"><rect x="40" y="194" width="240" height="36" rx="6" stroke-width="0.5"/>
+<text class="ts" x="160" y="212" text-anchor="middle" dominant-baseline="central">Add synthetic female rows to real data</text></g>
+<g class="f-red"><rect x="310" y="194" width="180" height="36" rx="6" stroke-width="0.5"/>
+<text class="ts" x="400" y="212" text-anchor="middle" dominant-baseline="central">DI: 0.242–0.282 (fail)</text></g>
+
+<!-- Approach 2 -->
+<text class="th" x="40" y="256">Approach 2: Generator regularization (ckpt 3)</text>
+
+<g class="f-gray"><rect x="40" y="268" width="150" height="36" rx="6" stroke-width="0.5"/>
+<text class="ts" x="115" y="286" text-anchor="middle" dominant-baseline="central">V1: soft sigmoid proxy</text></g>
+<g class="f-red"><rect x="200" y="268" width="160" height="36" rx="6" stroke-width="0.5"/>
+<text class="ts" x="280" y="286" text-anchor="middle" dominant-baseline="central">DI: 0.108–0.332</text></g>
+
+<g class="f-gray"><rect x="40" y="312" width="150" height="36" rx="6" stroke-width="0.5"/>
+<text class="ts" x="115" y="330" text-anchor="middle" dominant-baseline="central">V2: hard group, soft tgt</text></g>
+<g class="f-red"><rect x="200" y="312" width="160" height="36" rx="6" stroke-width="0.5"/>
+<text class="ts" x="280" y="330" text-anchor="middle" dominant-baseline="central">DI: 0.116–0.265</text></g>
+
+<g class="f-gray"><rect x="40" y="356" width="150" height="36" rx="6" stroke-width="0.5"/>
+<text class="ts" x="115" y="374" text-anchor="middle" dominant-baseline="central">V3: decode-and-scale</text></g>
+<g class="f-red"><rect x="200" y="356" width="160" height="36" rx="6" stroke-width="0.5"/>
+<text class="ts" x="280" y="374" text-anchor="middle" dominant-baseline="central">DI: 0.198–0.261</text></g>
+
+<!-- Root cause -->
+<g class="f-coral"><rect x="390" y="268" width="250" height="124" rx="10" stroke-width="0.5"/>
+<text class="th" x="515" y="296" text-anchor="middle" dominant-baseline="central">Root cause</text>
+<text class="ts" x="515" y="318" text-anchor="middle" dominant-baseline="central">DataTransformer's Bayesian</text>
+<text class="ts" x="515" y="336" text-anchor="middle" dominant-baseline="central">GMM normalization creates</text>
+<text class="ts" x="515" y="354" text-anchor="middle" dominant-baseline="central">non-linear mapping. Fairness</text>
+<text class="ts" x="515" y="372" text-anchor="middle" dominant-baseline="central">in latent space ≠ decoded space</text></g>
+
+<line x1="40" y1="410" x2="640" y2="410" class="sep"/>
+
+<!-- Approach 3 -->
+<text class="th" x="40" y="434">Approach 3: Rejection sampling (ckpt 3 — works)</text>
+
+<g class="f-gray"><rect x="40" y="446" width="120" height="44" rx="6" stroke-width="0.5"/>
+<text class="ts" x="100" y="462" text-anchor="middle" dominant-baseline="central">Standard</text>
+<text class="ts" x="100" y="478" text-anchor="middle" dominant-baseline="central">CTGAN</text></g>
+<line x1="160" y1="468" x2="178" y2="468" class="arr" marker-end="url(#arrow)"/>
+<g class="f-purple"><rect x="180" y="446" width="120" height="44" rx="6" stroke-width="0.5"/>
+<text class="ts" x="240" y="462" text-anchor="middle" dominant-baseline="central">5× candidate</text>
+<text class="ts" x="240" y="478" text-anchor="middle" dominant-baseline="central">pool</text></g>
+<line x1="300" y1="468" x2="318" y2="468" class="arr" marker-end="url(#arrow)"/>
+<g class="f-teal"><rect x="320" y="446" width="130" height="44" rx="6" stroke-width="0.5"/>
+<text class="ts" x="385" y="462" text-anchor="middle" dominant-baseline="central">Resample for</text>
+<text class="ts" x="385" y="478" text-anchor="middle" dominant-baseline="central">target DI</text></g>
+<line x1="450" y1="468" x2="478" y2="468" class="arr" marker-end="url(#arrow)"/>
+<g class="f-green"><rect x="480" y="446" width="160" height="44" rx="6" stroke-width="0.5"/>
+<text class="th" x="560" y="462" text-anchor="middle" dominant-baseline="central">DI: 0.267 → 0.716</text>
+<text class="ts" x="560" y="478" text-anchor="middle" dominant-baseline="central">Acc: 0.840 → 0.796</text></g>
+
+<line x1="40" y1="510" x2="640" y2="510" class="sep"/>
+
+<!-- Results table -->
+<text class="th" x="40" y="534">Key results</text>
+
+<g class="f-gray"><rect x="40" y="546" width="600" height="28" rx="4" stroke-width="0.5"/>
+<text class="th" x="120" y="560" text-anchor="middle" dominant-baseline="central">Method</text>
+<text class="th" x="280" y="560" text-anchor="middle" dominant-baseline="central">Accuracy</text>
+<text class="th" x="380" y="560" text-anchor="middle" dominant-baseline="central">DI</text>
+<text class="th" x="480" y="560" text-anchor="middle" dominant-baseline="central">SPD</text>
+<text class="th" x="580" y="560" text-anchor="middle" dominant-baseline="central">Avg KS</text></g>
+
+<text class="ts" x="120" y="590" text-anchor="middle">Real data</text>
+<text class="ts" x="280" y="590" text-anchor="middle">0.865</text>
+<text class="ts" x="380" y="590" text-anchor="middle">0.271</text>
+<text class="ts" x="480" y="590" text-anchor="middle">0.209</text>
+<text class="ts" x="580" y="590" text-anchor="middle">—</text>
+
+<text class="ts" x="120" y="610" text-anchor="middle">CTGAN baseline</text>
+<text class="ts" x="280" y="610" text-anchor="middle">0.840</text>
+<text class="ts" x="380" y="610" text-anchor="middle">0.267</text>
+<text class="ts" x="480" y="610" text-anchor="middle">0.194</text>
+<text class="ts" x="580" y="610" text-anchor="middle">0.164</text>
+
+<text class="ts" x="120" y="630" text-anchor="middle">Regularization (best)</text>
+<text class="ts" x="280" y="630" text-anchor="middle">0.831</text>
+<text class="ts" x="380" y="630" text-anchor="middle">0.252</text>
+<text class="ts" x="480" y="630" text-anchor="middle">0.218</text>
+<text class="ts" x="580" y="630" text-anchor="middle">0.144</text>
+
+<g class="f-green"><rect x="40" y="642" width="600" height="24" rx="4" stroke-width="0.5"/>
+<text class="th" x="120" y="654" text-anchor="middle" dominant-baseline="central">Rej. sample (DI=0.9)</text>
+<text class="th" x="280" y="654" text-anchor="middle" dominant-baseline="central">0.796</text>
+<text class="th" x="380" y="654" text-anchor="middle" dominant-baseline="central">0.716</text>
+<text class="th" x="480" y="654" text-anchor="middle" dominant-baseline="central">0.024</text>
+<text class="th" x="580" y="654" text-anchor="middle" dominant-baseline="central">0.191</text></g>
+
+<text class="ts" x="340" y="696" text-anchor="middle">Baseline DI threshold ≥ 0.8 · Protected attribute: sex · Target: income · Dataset: UCI Adult (27,515 rows)</text>
+</svg>

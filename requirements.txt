@@ -1,0 +1,30 @@
+# Core data science
+pandas>=2.0.0
+numpy>=1.24.0
+scikit-learn>=1.3.0
+
+# Visualization
+matplotlib>=3.7.0
+seaborn>=0.12.0
+
+# Synthetic data generation
+sdv>=1.10.0          # Includes CTGAN
+ctgan>=0.9.0         # Direct CTGAN access if needed
+
+# Fairness metrics
+aif360>=0.5.0        # IBM AI Fairness 360 (optional, for comparison)
+
+# ML models for downstream evaluation
+xgboost>=2.0.0
+
+# Jupyter for notebooks
+jupyter>=1.0.0
+ipykernel>=6.0.0
+
+# Utilities
+tqdm>=4.65.0         # Progress bars
+pyyaml>=6.0.0        # Config files
+python-dotenv>=1.0.0 # Environment variables
+
+# For reproducibility
+torch>=2.0.0         # CTGAN backend (CPU for now, GPU later)

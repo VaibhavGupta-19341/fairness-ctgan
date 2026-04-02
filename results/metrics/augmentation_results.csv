@@ -1,0 +1,6 @@
+accuracy,disparate_impact,spd,rate_male,rate_female,experiment,n_synthetic_added,total_rows,female_pct
+0.8652,0.271,0.2089,0.2866,0.0777,Real Only (baseline),0,21113,32.4
+0.865,0.2781,0.2069,0.2866,0.0797,+0.5x females,3423,24536,41.9
+0.8661,0.2818,0.2049,0.2852,0.0804,+1x females,6847,27960,49.0
+0.8678,0.2729,0.2069,0.2846,0.0777,+2x females,13694,34807,59.0
+0.8654,0.2418,0.2158,0.2846,0.0688,Balance (match males),7419,28532,50.0

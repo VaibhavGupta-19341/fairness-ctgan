@@ -1,0 +1,2 @@
+detection_15col,detection_13col,Real (15 cols)_accuracy,Real (15 cols)_DI,Real (15 cols)_SPD,"Real (13 cols, dropped)_accuracy","Real (13 cols, dropped)_DI","Real (13 cols, dropped)_SPD",CTGAN synth (15 cols)_accuracy,CTGAN synth (15 cols)_DI,CTGAN synth (15 cols)_SPD,"CTGAN synth (13 cols, dropped)_accuracy","CTGAN synth (13 cols, dropped)_DI","CTGAN synth (13 cols, dropped)_SPD"
+0.8361,0.7264,0.8652,0.271,0.2089,0.8338,0.2681,0.2083,0.8396,0.2674,0.1941,0.821,0.2892,0.1674

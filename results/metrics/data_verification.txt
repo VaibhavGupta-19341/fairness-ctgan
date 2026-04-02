@@ -1,0 +1,28 @@
+DATA VERIFICATION RESULTS
+============================================================
+
+UCI Adult Income Dataset
+  Status: ok_with_warnings
+  filepath: data\raw\adult.data
+  size_mb: 3.79
+  md5: 5d7c39d7b8804f071cdd1f2a7c460872
+  rows: 32561
+  columns: 15
+  column_names: ['age', 'workclass', 'fnlwgt', 'education', 'education_num', 'marital_status', 'occupation', 'relationship', 'race', 'sex', 'capital_gain', 'capital_loss', 'hours_per_week', 'native_country', 'income']
+  protected_found: ['sex', 'race']
+  protected_missing: []
+  target: income
+  target_values: {'<=50K': 24720, '>50K': 7841}
+
+Global Synthetic Dataset (Human Trafficking)
+  Status: ok_with_warnings
+  filepath: data\raw\global_synthetic_trafficking.csv
+  size_mb: 10.96
+  md5: a94136902e5f04daf1ba8c3b5e4efa42
+  rows: 257969
+  columns: 27
+  column_names: ['yearOfRegistration', 'gender', 'ageBroad', 'citizenship', 'CountryOfExploitation', 'traffickMonths', 'meansDebtBondageEarnings', 'meansThreats', 'meansAbusePsyPhySex', 'meansFalsePromises', 'meansDrugsAlcohol', 'meansDenyBasicNeeds', 'meansExcessiveWorkHours', 'meansWithholdDocs', 'isForcedLabour', 'isSexualExploit', 'isOtherExploit', 'typeOfLabourAgriculture', 'typeOfLabourConstruction', 'typeOfLabourDomesticWork', 'typeOfLabourHospitality', 'typeOfSexProstitution', 'typeOfSexPornography', 'recruiterRelationIntimatePartner', 'recruiterRelationFriend', 'recruiterRelationFamily', 'recruiterRelationOther']
+  protected_found: ['gender', 'ageBroad']
+  protected_missing: []
+  missing_values: {'yearOfRegistration': 35218, 'gender': 52821, 'ageBroad': 120830, 'citizenship': 131326, 'CountryOfExploitation': 55963, 'traffickMonths': 234457, 'meansDebtBondageEarnings': 219244, 'meansThreats': 211314, 'meansAbusePsyPhySex': 200322, 'meansFalsePromises': 230594, 'meansDrugsAlcohol': 245079, 'meansDenyBasicNeeds': 209897, 'meansExcessiveWorkHours': 232689, 'meansWithholdDocs': 238051, 'isForcedLabour': 195148, 'isSexualExploit': 158351, 'isOtherExploit': 245005, 'typeOfLabourAgriculture': 248405, 'typeOfLabourConstruction': 252524, 'typeOfLabourDomesticWork': 247022, 'typeOfLabourHospitality': 254266, 'typeOfSexProstitution': 218563, 'typeOfSexPornography': 251285, 'recruiterRelationIntimatePartner': 249138, 'recruiterRelationFriend': 250568, 'recruiterRelationFamily': 247268, 'recruiterRelationOther': 217696}
+
