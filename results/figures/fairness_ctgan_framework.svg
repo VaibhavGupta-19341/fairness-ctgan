@@ -3,7 +3,6 @@
   svg { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
   .th { font-size: 14px; font-weight: 500; fill: #2C2C2A; }
   .ts { font-size: 12px; font-weight: 400; fill: #5F5E5A; }
-  /* Color fills */
   .f-gray rect { fill: #F1EFE8; stroke: #B4B2A9; }
   .f-gray .th { fill: #2C2C2A; } .f-gray .ts { fill: #5F5E5A; }
   .f-purple rect { fill: #EEEDFE; stroke: #AFA9EC; }
@@ -16,6 +15,8 @@
   .f-red .th { fill: #501313; } .f-red .ts { fill: #A32D2D; }
   .f-green rect { fill: #EAF3DE; stroke: #97C459; }
   .f-green .th { fill: #173404; } .f-green .ts { fill: #3B6D11; }
+  .f-amber rect { fill: #FAEEDA; stroke: #EF9F27; }
+  .f-amber .th { fill: #412402; } .f-amber .ts { fill: #854F0B; }
   .arr { stroke: #888780; stroke-width: 1.5; }
   .sep { stroke: #D3D1C7; stroke-width: 0.5; }
 </style>
@@ -57,18 +58,18 @@
 
 <g class="f-gray"><rect x="40" y="268" width="150" height="36" rx="6" stroke-width="0.5"/>
 <text class="ts" x="115" y="286" text-anchor="middle" dominant-baseline="central">V1: soft sigmoid proxy</text></g>
-<g class="f-red"><rect x="200" y="268" width="160" height="36" rx="6" stroke-width="0.5"/>
-<text class="ts" x="280" y="286" text-anchor="middle" dominant-baseline="central">DI: 0.108–0.332</text></g>
+<g class="f-amber"><rect x="200" y="268" width="160" height="36" rx="6" stroke-width="0.5"/>
+<text class="ts" x="280" y="286" text-anchor="middle" dominant-baseline="central">DI: 0.523 (unstable)</text></g>
 
 <g class="f-gray"><rect x="40" y="312" width="150" height="36" rx="6" stroke-width="0.5"/>
 <text class="ts" x="115" y="330" text-anchor="middle" dominant-baseline="central">V2: hard group, soft tgt</text></g>
 <g class="f-red"><rect x="200" y="312" width="160" height="36" rx="6" stroke-width="0.5"/>
-<text class="ts" x="280" y="330" text-anchor="middle" dominant-baseline="central">DI: 0.116–0.265</text></g>
+<text class="ts" x="280" y="330" text-anchor="middle" dominant-baseline="central">DI: 0.157 (worse)</text></g>
 
 <g class="f-gray"><rect x="40" y="356" width="150" height="36" rx="6" stroke-width="0.5"/>
 <text class="ts" x="115" y="374" text-anchor="middle" dominant-baseline="central">V3: decode-and-scale</text></g>
 <g class="f-red"><rect x="200" y="356" width="160" height="36" rx="6" stroke-width="0.5"/>
-<text class="ts" x="280" y="374" text-anchor="middle" dominant-baseline="central">DI: 0.198–0.261</text></g>
+<text class="ts" x="280" y="374" text-anchor="middle" dominant-baseline="central">DI: 0.279 (no gain)</text></g>
 
 <!-- Root cause -->
 <g class="f-coral"><rect x="390" y="268" width="250" height="124" rx="10" stroke-width="0.5"/>
@@ -96,8 +97,8 @@
 <text class="ts" x="385" y="478" text-anchor="middle" dominant-baseline="central">target DI</text></g>
 <line x1="450" y1="468" x2="478" y2="468" class="arr" marker-end="url(#arrow)"/>
 <g class="f-green"><rect x="480" y="446" width="160" height="44" rx="6" stroke-width="0.5"/>
-<text class="th" x="560" y="462" text-anchor="middle" dominant-baseline="central">DI: 0.267 → 0.716</text>
-<text class="ts" x="560" y="478" text-anchor="middle" dominant-baseline="central">Acc: 0.840 → 0.796</text></g>
+<text class="th" x="560" y="462" text-anchor="middle" dominant-baseline="central">DI: 0.393 → 0.675</text>
+<text class="ts" x="560" y="478" text-anchor="middle" dominant-baseline="central">Acc: 0.812 → 0.817</text></g>
 
 <line x1="40" y1="510" x2="640" y2="510" class="sep"/>
 
@@ -118,23 +119,23 @@
 <text class="ts" x="580" y="590" text-anchor="middle">—</text>
 
 <text class="ts" x="120" y="610" text-anchor="middle">CTGAN baseline</text>
-<text class="ts" x="280" y="610" text-anchor="middle">0.840</text>
-<text class="ts" x="380" y="610" text-anchor="middle">0.267</text>
-<text class="ts" x="480" y="610" text-anchor="middle">0.194</text>
-<text class="ts" x="580" y="610" text-anchor="middle">0.164</text>
+<text class="ts" x="280" y="610" text-anchor="middle">0.812</text>
+<text class="ts" x="380" y="610" text-anchor="middle">0.393</text>
+<text class="ts" x="480" y="610" text-anchor="middle">0.129</text>
+<text class="ts" x="580" y="610" text-anchor="middle">0.180</text>
 
-<text class="ts" x="120" y="630" text-anchor="middle">Regularization (best)</text>
-<text class="ts" x="280" y="630" text-anchor="middle">0.831</text>
-<text class="ts" x="380" y="630" text-anchor="middle">0.252</text>
-<text class="ts" x="480" y="630" text-anchor="middle">0.218</text>
-<text class="ts" x="580" y="630" text-anchor="middle">0.144</text>
+<text class="ts" x="120" y="630" text-anchor="middle">Fair-CTGAN V1 (best)</text>
+<text class="ts" x="280" y="630" text-anchor="middle">0.805</text>
+<text class="ts" x="380" y="630" text-anchor="middle">0.523</text>
+<text class="ts" x="480" y="630" text-anchor="middle">0.153</text>
+<text class="ts" x="580" y="630" text-anchor="middle">0.152</text>
 
 <g class="f-green"><rect x="40" y="642" width="600" height="24" rx="4" stroke-width="0.5"/>
-<text class="th" x="120" y="654" text-anchor="middle" dominant-baseline="central">Rej. sample (DI=0.9)</text>
-<text class="th" x="280" y="654" text-anchor="middle" dominant-baseline="central">0.796</text>
-<text class="th" x="380" y="654" text-anchor="middle" dominant-baseline="central">0.716</text>
-<text class="th" x="480" y="654" text-anchor="middle" dominant-baseline="central">0.024</text>
-<text class="th" x="580" y="654" text-anchor="middle" dominant-baseline="central">0.191</text></g>
+<text class="th" x="120" y="654" text-anchor="middle" dominant-baseline="central">Rej. sample (DI=0.8)</text>
+<text class="th" x="280" y="654" text-anchor="middle" dominant-baseline="central">0.817</text>
+<text class="th" x="380" y="654" text-anchor="middle" dominant-baseline="central">0.675</text>
+<text class="th" x="480" y="654" text-anchor="middle" dominant-baseline="central">0.055</text>
+<text class="th" x="580" y="654" text-anchor="middle" dominant-baseline="central">0.198</text></g>
 
 <text class="ts" x="340" y="696" text-anchor="middle">Baseline DI threshold ≥ 0.8 · Protected attribute: sex · Target: income · Dataset: UCI Adult (27,515 rows)</text>
 </svg>

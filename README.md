@@ -17,7 +17,7 @@ This project investigates whether fairness constraints can be injected into CTGA
 2. **Generator-level fairness regularization** — Modify CTGAN's generator loss function as L_G = L_WGAN + L_cond + λ · L_fair, with three variant formulations (V1: soft proxy, V2: hard groups, V3: decode-and-scale).
 3. **Fairness-aware rejection sampling** — Generate a large candidate pool from standard CTGAN, then selectively resample rows to achieve a target Disparate Impact.
 
-**Key finding:** Generator-level regularization fails to transfer fairness to downstream classifiers despite the fairness loss converging during training. The root cause is CTGAN's DataTransformer, which uses Bayesian GMM normalization that creates a non-linear mapping between the generator's latent space and the decoded data. Rejection sampling bypasses this representation gap by operating directly on decoded data, improving DI from 0.393 to 0.675 (at target DI=0.8) with only a 5% accuracy cost.
+**Key finding:** Generator-level regularization produces inconsistent fairness transfer despite the fairness loss converging during training. The root cause is CTGAN's DataTransformer, which uses Bayesian GMM normalization that creates a non-linear mapping between the generator's latent space and the decoded data. Rejection sampling bypasses this representation gap by operating directly on decoded data, improving DI from 0.393 to 0.675 (at target DI=0.8) with ~5% accuracy cost.
 
 ![Project Framework](results/figures/fairness_ctgan_framework.svg)
 
@@ -47,7 +47,13 @@ This project investigates whether fairness constraints can be injected into CTGA
 
 ### Training Loss Convergence
 
-All three FairCTGAN variants show fairness loss converging to near zero during training, confirming that the generator learns to equalize outcome rates in the transformed representation — but this does not transfer to improved downstream DI.
+| ![Training Losses](results/figures/training_losses_all_models.png) |
+|:--:|
+| *Generator and discriminator losses for all four models over 300 epochs.* |
+
+| ![Fairness Loss](results/figures/fairness_loss_convergence.png) |
+|:--:|
+| *All three FairCTGAN variants show fairness loss converging to near zero, confirming the generator equalizes rates in latent space — but this does not transfer to downstream DI improvement.* |
 
 ## Project Structure
 
@@ -93,7 +99,7 @@ fairness-ctgan/
 
 ```bash
 # Clone the repository
-git clone https://github.com/YOUR_USERNAME/fairness-ctgan.git
+git clone https://github.com/VaibhavGupta-19341/fairness-ctgan.git
 cd fairness-ctgan
 
 # Create virtual environment
